@@ -10,7 +10,8 @@ from datasets import Dataset
 print("load model... \n")
 model = AutoModelForCausalLM.from_pretrained("gpt2")
 # 加载 LoRA adapter
-model = PeftModel.from_pretrained(model, "lora-customer-support")
+# model = PeftModel.from_pretrained(model, "lora-customer-support")
+model = PeftModel.from_pretrained(model, "lora-fqa")
 model.to(torch.device("cpu"))
 # 加载 tokenizer
 tokenizer = AutoTokenizer.from_pretrained("gpt2")
